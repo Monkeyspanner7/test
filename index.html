@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>천사 뽀모도로 타이머</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-focus">
+  <!-- 배경 구름 및 반짝이 장식 -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="sparkle sp-1">✦</div>
+    <div class="sparkle sp-2">✧</div>
+    <div class="sparkle sp-3">✦</div>
+    <div class="sparkle sp-4">✧</div>
+  </div>
+
+  <main class="timer-card">
+    <!-- 상단 헤더: 타이틀 & 유틸 버튼 -->
+    <header class="card-header">
+      <div class="brand">
+        <span class="brand-badge">STUDY ANGEL</span>
+        <h1>천사 뽀모도로 타이머</h1>
+      </div>
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="icon-btn" title="알림음 켜기/끄기" aria-label="알림음 켜기/끄기">
+          🔊
+        </button>
+        <button id="settingsToggleBtn" class="icon-btn" title="시간 설정" aria-label="시간 설정">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- 모드 전환 탭 -->
+    <nav class="mode-tabs" role="tablist" aria-label="타이머 모드">
+      <button class="mode-tab active" data-mode="focus" role="tab" aria-selected="true">
+        🔥 집중 학습
+      </button>
+      <button class="mode-tab" data-mode="short" role="tab" aria-selected="false">
+        🌿 짧은 휴식
+      </button>
+      <button class="mode-tab" data-mode="long" role="tab" aria-selected="false">
+        ☁️ 긴 휴식
+      </button>
+    </nav>
+
+    <!-- 오늘의 학습 목표 입력창 -->
+    <div class="goal-box">
+      <span class="goal-icon">📝</span>
+      <input
+        type="text"
+        id="goalInput"
+        placeholder="오늘의 학습 목표를 적어보세요 (예: 핵심 요약 1회독)"
+        maxlength="60"
+      />
+    </div>
+
+    <!-- 메인 천사 일러스트 영역 -->
+    <section class="angel-stage">
+      <div class="angel-wrapper" id="angelWrapper">
+        <svg class="angel-svg" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="귀여운 천사 캐릭터">
+          <defs>
+            <radialGradient id="haloGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF7C2" stop-opacity="0.95" />
+              <stop offset="100%" stop-color="#FFD166" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="robeGradFocus" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#FFF0E0" />
+            </linearGradient>
+            <linearGradient id="robeGradBreak" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#E0F7F4" />
+            </linearGradient>
+          </defs>
+
+          <!-- 은은한 후광 빛 -->
+          <circle class="halo-aura" cx="120" cy="48" r="44" fill="url(#haloGlow)" />
+
+          <!-- 왼쪽 날개 -->
+          <g class="wing wing-left">
+            <path d="M90 128 C44 96, 18 118, 30 148 C38 168, 66 168, 86 156 Z" fill="#FFFFFF" stroke="#E5ECF6" stroke-width="3" />
+            <path d="M84 148 C50 144, 38 164, 52 178 C64 188, 82 176, 92 162 Z" fill="#F8FBFF" stroke="#E5ECF6" stroke-width="2.5" />
+          </g>
+
+          <!-- 오른쪽 날개 -->
+          <g class="wing wing-right">
+            <path d="M150 128 C196 96, 222 118, 210 148 C202 168, 174 168, 154 156 Z" fill="#FFFFFF" stroke="#E5ECF6" stroke-width="3" />
+            <path d="M156 148 C190 144, 202 164, 188 178 C176 188, 158 176, 148 162 Z" fill="#F8FBFF" stroke="#E5ECF6" stroke-width="2.5" />
+          </g>
+
+          <!-- 천사 링 (후광) -->
+          <ellipse class="halo-ring" cx="120" cy="40" rx="34" ry="9" fill="none" stroke="#FFD166" stroke-width="6" />
+          <ellipse cx="120" cy="40" rx="34" ry="9" fill="none" stroke="#FFF9DB" stroke-width="2" />
+
+          <!-- 몸통 (천사 옷) -->
+          <path class="angel-robe" d="M84 142 C82 178, 72 204, 72 212 C94 222, 146 222, 168 212 C168 204, 158 178, 156 142 Z" fill="url(#robeGradFocus)" stroke="#F0E2D3" stroke-width="2.5" />
+          <!-- 옷 앞 리본/포인트 -->
+          <circle class="robe-ribbon" cx="120" cy="154" r="7" fill="#FFB703" />
+          <path class="robe-ribbon" d="M120 154 L106 166 L112 146 Z M120 154 L134 166 L128 146 Z" fill="#FFD166" />
+
+          <!-- 손 -->
+          <circle cx="88" cy="166" r="10" fill="#FFE5D4" />
+          <circle cx="152" cy="166" r="10" fill="#FFE5D4" />
+
+          <!-- 뒷머리 -->
+          <circle cx="120" cy="100" r="46" fill="#F5C77E" />
+
+          <!-- 얼굴 -->
+          <circle cx="120" cy="106" r="39" fill="#FFE5D4" />
+
+          <!-- 앞머리 -->
+          <path d="M80 98 C84 66, 156 66, 160 98 C148 82, 134 86, 120 78 C106 86, 92 82, 80 98 Z" fill="#F5C77E" />
+
+          <!-- 볼터치 -->
+          <ellipse cx="96" cy="116" rx="7" ry="4.5" fill="#FF9EBB" opacity="0.65" />
+          <ellipse cx="144" cy="116" rx="7" ry="4.5" fill="#FF9EBB" opacity="0.65" />
+
+          <!-- 표정 1: 집중 모드 (초롱초롱한 눈) -->
+          <g class="face face-focus">
+            <circle cx="105" cy="106" r="5.5" fill="#3D2C2E" />
+            <circle cx="103" cy="104" r="2" fill="#FFFFFF" />
+            <circle cx="135" cy="106" r="5.5" fill="#3D2C2E" />
+            <circle cx="133" cy="104" r="2" fill="#FFFFFF" />
+            <path d="M113 120 Q120 125 127 120" fill="none" stroke="#3D2C2E" stroke-width="2.8" stroke-linecap="round" />
+          </g>
+
+          <!-- 표정 2: 휴식 모드 (편안한 힐링 미소) -->
+          <g class="face face-break">
+            <path d="M98 107 Q105 100 112 107" fill="none" stroke="#3D2C2E" stroke-width="3" stroke-linecap="round" />
+            <path d="M128 107 Q135 100 142 107" fill="none" stroke="#3D2C2E" stroke-width="3" stroke-linecap="round" />
+            <path d="M113 119 Q120 126 127 119" fill="none" stroke="#3D2C2E" stroke-width="2.8" stroke-linecap="round" />
+          </g>
+
+          <!-- 표정 3: 완료 시 활짝 웃는 표정 -->
+          <g class="face face-done">
+            <path d="M97 108 Q105 97 113 108" fill="none" stroke="#3D2C2E" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M127 108 Q135 97 143 108" fill="none" stroke="#3D2C2E" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M110 117 Q120 132 130 117 Z" fill="#FF758F" stroke="#3D2C2E" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+      <p class="angel-message" id="angelMessage">오늘도 차근차근 집중해 볼까요? ✨</p>
+    </section>
+
+    <!-- 타이머 숫자 및 프로그레스 바 -->
+    <section class="timer-display-section">
+      <div class="time-text" id="timeDisplay">25:00</div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <!-- 4세션 사이클 별(★) 표시 -->
+      <div class="cycle-row">
+        <span class="cycle-label">사이클</span>
+        <div class="cycle-stars" id="cycleStars" aria-label="4세션 진행도">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+        <label class="auto-switch">
+          <input type="checkbox" id="autoSwitchToggle" checked />
+          <span>자동 전환</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 완료 알림 배너 -->
+    <div class="done-banner hidden" id="doneBanner">
+      🎉 세션을 완료했어요! 수고 많으셨어요!
+    </div>
+
+    <!-- 메인 컨트롤 버튼 -->
+    <section class="controls">
+      <button id="resetBtn" class="btn btn-secondary" title="초기화">↺ 초기화</button>
+      <button id="startPauseBtn" class="btn btn-primary">▶ 집중 시작</button>
+      <button id="skipBtn" class="btn btn-secondary" title="다음 단계로 건너뛰기">⏭ 건너뛰기</button>
+    </section>
+
+    <!-- 원클릭 뽀모도로 프리셋 -->
+    <section class="presets-section">
+      <span class="section-label">학습 프리셋</span>
+      <div class="preset-buttons">
+        <button class="preset-btn active" data-focus="25" data-short="5" data-long="15">25 / 5분</button>
+        <button class="preset-btn" data-focus="50" data-short="10" data-long="20">50 / 10분</button>
+        <button class="preset-btn" data-focus="30" data-short="5" data-long="15">30 / 5분</button>
+      </div>
+    </section>
+
+    <!-- 접이식 커스텀 시간 설정 -->
+    <section class="settings-panel hidden" id="settingsPanel">
+      <h3>⚙️ 커스텀 시간 설정 (분)</h3>
+      <div class="settings-grid">
+        <label>
+          <span>집중 학습</span>
+          <input type="number" id="focusMinutesInput" min="1" max="180" value="25" />
+        </label>
+        <label>
+          <span>짧은 휴식</span>
+          <input type="number" id="shortMinutesInput" min="1" max="60" value="5" />
+        </label>
+        <label>
+          <span>긴 휴식</span>
+          <input type="number" id="longMinutesInput" min="1" max="90" value="15" />
+        </label>
+      </div>
+      <button id="applySettingsBtn" class="btn btn-apply">설정 적용하기</button>
+    </section>
+
+    <!-- 하단 오늘의 학습 기록 요약 -->
+    <footer class="stats-footer">
+      <div class="stat-item">
+        <span class="stat-label">오늘 완료한 집중</span>
+        <strong class="stat-value"><span id="completedCount">0</span>회</strong>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-label">총 집중 시간</span>
+        <strong class="stat-value" id="totalFocusTime">0분</strong>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
